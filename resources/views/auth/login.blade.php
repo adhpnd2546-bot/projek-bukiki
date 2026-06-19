@@ -8,38 +8,38 @@
 .login-card {
   background: var(--white);
   border-radius: 24px;
-  box-shadow: 0 20px 60px rgba(248,200,220,0.4), 0 4px 20px rgba(0,0,0,0.05);
-  width: 100%; max-width: 960px;
+  box-shadow: 0 20px 60px rgba(200,220,248,0.4), 0 4px 20px rgba(0,0,0,0.05);
+  width: 100%; max-width: 840px;
   display: grid; grid-template-columns: 1fr 1fr;
   overflow: hidden;
   animation: fadeInUp 0.6s ease-out;
-  min-height: 580px;
+  min-height: 490px;
 }
 
 /* ── LEFT: FORM SIDE ── */
 .form-side {
-  padding: 48px 44px;
+  padding: 36px 36px;
   display: flex; flex-direction: column; justify-content: center;
 }
-.brand-logo   { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
+.brand-logo   { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
 .logo-icon {
   width: 42px; height: 42px;
   background: linear-gradient(135deg, var(--pink-primary), var(--pink-accent));
   border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
   font-size: 20px;
-  box-shadow: 0 4px 12px rgba(248,200,220,0.5);
+  box-shadow: 0 4px 12px rgba(200,220,248,0.5);
 }
-.brand-name { font-size: 16px; font-weight: 700; color: var(--text-dark); line-height: 1.2; }
-.brand-sub  { font-size: 11px; color: var(--text-light); font-weight: 400; }
-.form-title    { font-size: 26px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
-.form-subtitle { font-size: 13px; color: var(--text-light); margin-bottom: 32px; font-weight: 400; }
+.brand-name { font-size: 13px; font-weight: 700; color: var(--text-dark); line-height: 1.2; }
+.brand-sub  { font-size: 9.5px; color: var(--text-light); font-weight: 400; }
+.form-title    { font-size: 18px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+.form-subtitle { font-size: 11px; color: var(--text-light); margin-bottom: 24px; font-weight: 400; }
 
 /* ── INPUT GROUP ── */
-.input-group  { margin-bottom: 20px; }
+.input-group  { margin-bottom: 16px; }
 .input-label  {
-  display: block; font-size: 12px; font-weight: 600;
-  color: var(--text-medium); margin-bottom: 8px;
+  display: block; font-size: 9.5px; font-weight: 600;
+  color: var(--text-medium); margin-bottom: 6px;
   text-transform: uppercase; letter-spacing: 0.5px;
 }
 .input-wrapper { position: relative; }
@@ -49,16 +49,16 @@
   color: var(--pink-accent); pointer-events: none;
 }
 .form-input {
-  width: 100%; padding: 13px 16px 13px 44px;
-  border: 2px solid #F0E0E8; border-radius: 12px;
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px; color: var(--text-dark);
-  background: #FDFAFC; transition: all 0.25s ease; outline: none;
+  width: 100%; padding: 11px 16px 11px 40px;
+  border: 2px solid #E0E8F0; border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; color: var(--text-dark);
+  background: #FAFCFD; transition: all 0.25s ease; outline: none;
 }
-.form-input::placeholder { color: #C0A0B0; }
+.form-input::placeholder { color: #A0B0C8; }
 .form-input:focus {
   border-color: var(--pink-accent); background: var(--white);
-  box-shadow: 0 0 0 4px rgba(248,200,220,0.25);
+  box-shadow: 0 0 0 4px rgba(200,220,248,0.25);
 }
 .form-input.is-invalid { border-color: var(--error); }
 
@@ -87,23 +87,23 @@
 /* ── OPTIONS ROW ── */
 .form-options {
   display: flex; align-items: center;
-  justify-content: space-between; margin-bottom: 24px;
+  justify-content: space-between; margin-bottom: 20px;
 }
 .checkbox-label {
   display: flex; align-items: center; gap: 8px;
-  cursor: pointer; font-size: 13px; color: var(--text-medium);
+  cursor: pointer; font-size: 11px; color: var(--text-medium);
 }
-.checkbox-label input { width: 16px; height: 16px; accent-color: var(--pink-accent); cursor: pointer; }
-.forgot-link { font-size: 13px; color: var(--pink-accent); text-decoration: none; font-weight: 500; }
+.checkbox-label input { width: 14px; height: 14px; accent-color: var(--pink-accent); cursor: pointer; }
+.forgot-link { font-size: 11px; color: var(--pink-accent); text-decoration: none; font-weight: 500; }
 .forgot-link:hover { text-decoration: underline; }
 
 /* ── SUBMIT BUTTON ── */
 .btn-login {
-  width: 100%; padding: 14px;
+  width: 100%; padding: 11px;
   background: var(--green-btn); color: white;
   border: none; border-radius: 12px;
-  font-family: 'Poppins', sans-serif;
-  font-size: 15px; font-weight: 600;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px; font-weight: 600;
   cursor: pointer; transition: all 0.25s ease;
   display: flex; align-items: center; justify-content: center; gap: 8px;
   box-shadow: 0 4px 15px rgba(76,175,80,0.35); letter-spacing: 0.3px;
@@ -118,10 +118,10 @@
 
 /* ── RIGHT: ILLUSTRATION ── */
 .illustration-side {
-  background: linear-gradient(135deg, var(--pink-accent) 0%, #C2185B 100%);
+  background: linear-gradient(135deg, var(--pink-accent) 0%, #1856C2 100%);
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  padding: 48px 40px; position: relative; overflow: hidden;
+  padding: 36px 32px; position: relative; overflow: hidden;
 }
 .illustration-side::before {
   content: ''; position: absolute; top: -60px; right: -60px;
@@ -134,12 +134,12 @@
   background: rgba(255,255,255,0.1); border-radius: 50%;
 }
 .illustration-svg    { width: 200px; height: 200px; margin-bottom: 28px; position: relative; z-index: 1; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.12)); }
-.illustration-title  { font-size: 22px; font-weight: 700; color: white; text-align: center; margin-bottom: 10px; position: relative; z-index: 1; text-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-.illustration-desc   { font-size: 13px; color: rgba(255,255,255,0.85); text-align: center; line-height: 1.7; position: relative; z-index: 1; max-width: 240px; }
+.illustration-title  { font-size: 16px; font-weight: 700; color: white; text-align: center; margin-bottom: 10px; position: relative; z-index: 1; text-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.illustration-desc   { font-size: 11px; color: rgba(255,255,255,0.85); text-align: center; line-height: 1.7; position: relative; z-index: 1; max-width: 240px; }
 
 .floating-badge {
   position: absolute; background: white; border-radius: 12px;
-  padding: 10px 14px; font-size: 12px; font-weight: 600;
+  padding: 8px 12px; font-size: 10.5px; font-weight: 600;
   color: var(--pink-accent); box-shadow: 0 4px 16px rgba(0,0,0,0.1);
   display: flex; align-items: center; gap: 6px;
   z-index: 2; animation: float 3s ease-in-out infinite;
@@ -165,14 +165,14 @@
   {{-- ===== LEFT: FORM ===== --}}
   <div class="form-side">
     <div class="brand-logo">
-      <div class="logo-icon">🏥</div>
+      <img src="{{ asset('assets/images/desain tanpa judul.png') }}" alt="Logo" style="height:48px;width:auto"/>
       <div>
         <div class="brand-name">PMB Sri Andayani</div>
         <div class="brand-sub">Amd.Keb — Sistem Informasi Klinik Bidan</div>
       </div>
     </div>
 
-    <h1 class="form-title">Selamat Datang 👋</h1>
+    <h1 class="form-title">Selamat Datang</h1>
     <p class="form-subtitle">Silakan login untuk melanjutkan ke dashboard</p>
 
     {{-- ERROR BOX --}}
@@ -265,6 +265,12 @@
         <div class="spinner"></div>
       </button>
     </form>
+
+    <div style="text-align:center;margin-top:20px">
+      <a href="{{ route('klinik.home') }}" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:var(--pink-accent);text-decoration:none;font-weight:500">
+        Lihat Halaman Edukasi →
+      </a>
+    </div>
   </div>
 
   {{-- ===== RIGHT: ILLUSTRATION ===== --}}
@@ -274,34 +280,8 @@
       Sistem Terpercaya
     </div>
 
-    {{-- SVG Illustration Bidan (dari HTML asli) --}}
-    <svg class="illustration-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="100" cy="100" r="95" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
-      <ellipse cx="100" cy="145" rx="38" ry="30" fill="rgba(255,255,255,0.9)"/>
-      <rect x="88" y="130" width="24" height="35" rx="4" fill="rgba(255,255,255,0.7)"/>
-      <circle cx="100" cy="80" r="28" fill="#FDDBB5"/>
-      <ellipse cx="100" cy="62" rx="28" ry="18" fill="#8B4513"/>
-      <ellipse cx="100" cy="68" rx="30" ry="14" fill="#A0522D"/>
-      <circle cx="93" cy="80" r="3" fill="#5D4037"/>
-      <circle cx="107" cy="80" r="3" fill="#5D4037"/>
-      <path d="M93 90 Q100 96 107 90" stroke="#D2691E" stroke-width="2" stroke-linecap="round" fill="none"/>
-      <ellipse cx="100" cy="56" rx="26" ry="8" fill="white" opacity="0.95"/>
-      <rect x="74" y="49" width="52" height="10" rx="5" fill="white" opacity="0.95"/>
-      <rect x="97" y="50" width="6" height="16" rx="1" fill="#F44336"/>
-      <rect x="91" y="56" width="18" height="6" rx="1" fill="#F44336"/>
-      <path d="M78 118 Q65 125 70 140 Q75 155 85 150" stroke="#607D8B" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <circle cx="85" cy="150" r="7" fill="#607D8B"/>
-      <circle cx="85" cy="150" r="4" fill="#90A4AE"/>
-      <rect x="112" y="120" width="28" height="36" rx="4" fill="white" opacity="0.9"/>
-      <rect x="119" y="115" width="14" height="8" rx="3" fill="#E0E0E0"/>
-      <line x1="116" y1="130" x2="136" y2="130" stroke="#F8C8DC" stroke-width="2"/>
-      <line x1="116" y1="137" x2="136" y2="137" stroke="#F8C8DC" stroke-width="2"/>
-      <line x1="116" y1="144" x2="130" y2="144" stroke="#F8C8DC" stroke-width="2"/>
-      <path d="M155 35 C155 32 152 29 149 29 C146 29 143 32 143 35 C143 41 149 46 149 46 C149 46 155 41 155 35Z" fill="rgba(255,255,255,0.7)"/>
-      <text x="38" y="50" font-size="16" fill="rgba(255,255,255,0.6)">✦</text>
-      <text x="155" y="80" font-size="12" fill="rgba(255,255,255,0.5)">✦</text>
-      <text x="30" y="155" font-size="10" fill="rgba(255,255,255,0.4)">✦</text>
-    </svg>
+    {{-- Logo --}}
+    <img src="{{ asset('assets/images/desain tanpa judul.png') }}" alt="Logo" style="width:160px;height:auto;position:relative;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.1));border-radius:12px"/>
 
     <div class="illustration-title">PMB Sri Andayani, Amd.Keb</div>
     <div class="illustration-desc">Sistem informasi klinik bidan untuk pencatatan pasien yang cepat, akurat, dan efisien</div>

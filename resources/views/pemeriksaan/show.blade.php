@@ -3,13 +3,13 @@
 @section('content')
 
 <div class="page-header">
-  <h1>📊 Detail Pemeriksaan Fisik</h1>
+  <h1><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2"/></svg> Detail Pemeriksaan Fisik</h1>
   <p>Pasien: {{ $pemeriksaan->pasien->nama ?? '-' }}</p>
 </div>
 
 <div class="card" style="margin-bottom:20px">
   <div class="card-header">
-    <div class="card-title">🏥 Data Pemeriksaan</div>
+    <div class="card-title"><svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg> Data Pemeriksaan</div>
     <span style="font-size:12px;color:var(--text-light)">{{ $pemeriksaan->created_at->format('d/m/Y H:i') }}</span>
   </div>
   <div class="card-body">

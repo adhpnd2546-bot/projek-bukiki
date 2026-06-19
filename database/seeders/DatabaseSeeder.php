@@ -15,18 +15,20 @@ class DatabaseSeeder extends Seeder
     {
         // Membuat akun Bidan Utama
         User::create([
-            'name'     => 'Bidan Siti',
-            'email'    => 'bidan@klinik.com',
+            'name' => 'Bidan Siti',
+            'email' => 'bidan@klinik.com',
             'password' => Hash::make('password123'),
-            'role'     => 'bidan',
+            'role' => 'bidan',
         ]);
 
         // Akun Admin
         User::create([
-            'name'     => 'Admin Sistem',
-            'email'    => 'admin@klinik.com',
+            'name' => 'Admin Sistem',
+            'email' => 'admin@klinik.com',
             'password' => Hash::make('admin123'),
-            'role'     => 'admin',
+            'role' => 'admin',
         ]);
+
+        $this->call(ArticleSeeder::class);
     }
 }

@@ -17,6 +17,7 @@ class Anamnesa extends Model
         'keluhan',
         'riwayat_pasien',
         'status_hamil',
+        'poli',
     ];
 
     protected $casts = [

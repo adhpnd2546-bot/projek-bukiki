@@ -15,8 +15,8 @@ class PasienController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('nama', 'like', "%{$search}%")
-                  ->orWhere('nik', 'like', "%{$search}%")
-                  ->orWhere('no_telp', 'like', "%{$search}%");
+                    ->orWhere('nik', 'like', "%{$search}%")
+                    ->orWhere('no_telp', 'like', "%{$search}%");
             });
         }
 
@@ -32,30 +32,29 @@ class PasienController extends Controller
     public function create()
     {
         $noUrut = Pasien::generateNoUrut();
+
         return view('pasien.create', compact('noUrut'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nik'            => ['required', 'string', 'size:16', 'unique:pasien,nik'],
-            'nama'           => ['required', 'string', 'max:100'],
-            'jenis_kelamin'  => ['required', 'in:Laki-laki,Perempuan'],
-            'tempat_lahir'   => ['nullable', 'string', 'max:100'],
-            'tanggal_lahir'  => ['required', 'date', 'before:today'],
-            'alamat'         => ['required', 'string'],
-            'nama_ortu'      => ['nullable', 'string', 'max:100'],
-            'no_telp'        => ['required', 'string', 'max:15'],
-            'poli'           => ['required', 'in:KIA,KB,MTBS'],
+            'nik' => ['required', 'string', 'size:16', 'unique:pasien,nik'],
+            'nama' => ['required', 'string', 'max:100'],
+            'jenis_kelamin' => ['required', 'in:Laki-laki,Perempuan'],
+            'tempat_lahir' => ['nullable', 'string', 'max:100'],
+            'tanggal_lahir' => ['required', 'date', 'before:today'],
+            'alamat' => ['required', 'string'],
+            'nama_ortu' => ['nullable', 'string', 'max:100'],
+            'no_telp' => ['required', 'string', 'max:15'],
         ], [
-            'nik.required'   => 'NIK wajib diisi.',
-            'nik.size'       => 'NIK harus 16 digit.',
-            'nik.unique'     => 'NIK sudah terdaftar.',
-            'nama.required'  => 'Nama pasien wajib diisi.',
+            'nik.required' => 'NIK wajib diisi.',
+            'nik.size' => 'NIK harus 16 digit.',
+            'nik.unique' => 'NIK sudah terdaftar.',
+            'nama.required' => 'Nama pasien wajib diisi.',
             'tanggal_lahir.required' => 'Tanggal lahir wajib diisi.',
             'alamat.required' => 'Alamat wajib diisi.',
             'no_telp.required' => 'Nomor telepon wajib diisi.',
-            'poli.required'  => 'Poli tujuan wajib dipilih.',
         ]);
 
         $validated['no_urut'] = Pasien::generateNoUrut();
@@ -69,6 +68,7 @@ class PasienController extends Controller
     public function show(Pasien $pasien)
     {
         $pasien->load(['anamnesa', 'pemeriksaanFisik', 'diagnosis']);
+
         return view('pasien.show', compact('pasien'));
     }
 
@@ -80,15 +80,14 @@ class PasienController extends Controller
     public function update(Request $request, Pasien $pasien)
     {
         $validated = $request->validate([
-            'nik'            => ['required', 'string', 'size:16', "unique:pasien,nik,{$pasien->id}"],
-            'nama'           => ['required', 'string', 'max:100'],
-            'jenis_kelamin'  => ['required', 'in:Laki-laki,Perempuan'],
-            'tempat_lahir'   => ['nullable', 'string', 'max:100'],
-            'tanggal_lahir'  => ['required', 'date', 'before:today'],
-            'alamat'         => ['required', 'string'],
-            'nama_ortu'      => ['nullable', 'string', 'max:100'],
-            'no_telp'        => ['required', 'string', 'max:15'],
-            'poli'           => ['required', 'in:KIA,KB,MTBS'],
+            'nik' => ['required', 'string', 'size:16', "unique:pasien,nik,{$pasien->id}"],
+            'nama' => ['required', 'string', 'max:100'],
+            'jenis_kelamin' => ['required', 'in:Laki-laki,Perempuan'],
+            'tempat_lahir' => ['nullable', 'string', 'max:100'],
+            'tanggal_lahir' => ['required', 'date', 'before:today'],
+            'alamat' => ['required', 'string'],
+            'nama_ortu' => ['nullable', 'string', 'max:100'],
+            'no_telp' => ['required', 'string', 'max:15'],
         ]);
 
         $pasien->update($validated);

@@ -36,7 +36,7 @@ class PemeriksaanFisik extends Model
      */
     public function getTekananDarahAttribute(): string
     {
-        return $this->td_sistolik . '/' . $this->td_diastolik . ' mmHg';
+        return $this->td_sistolik.'/'.$this->td_diastolik.' mmHg';
     }
 
     /**
@@ -46,8 +46,10 @@ class PemeriksaanFisik extends Model
     {
         if ($this->berat_badan && $this->tinggi_badan) {
             $tinggiM = $this->tinggi_badan / 100;
+
             return round($this->berat_badan / ($tinggiM * $tinggiM), 1);
         }
+
         return null;
     }
 }

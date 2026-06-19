@@ -70,7 +70,7 @@ class Pasien extends Model
     public function getUmurAttribute(): string
     {
         return $this->tanggal_lahir
-            ? $this->tanggal_lahir->age . ' thn'
+            ? $this->tanggal_lahir->age.' thn'
             : '-';
     }
 
@@ -80,10 +80,11 @@ class Pasien extends Model
     public function getInisialAttribute(): string
     {
         $words = explode(' ', $this->nama);
-        $init  = strtoupper(substr($words[0], 0, 1));
+        $init = strtoupper(substr($words[0], 0, 1));
         if (isset($words[1])) {
             $init .= strtoupper(substr($words[1], 0, 1));
         }
+
         return $init;
     }
 
@@ -92,14 +93,17 @@ class Pasien extends Model
      */
     public function getTanggalLahirFormatAttribute(): string
     {
-        if (!$this->tanggal_lahir) return '-';
+        if (! $this->tanggal_lahir) {
+            return '-';
+        }
         $months = [
-            1=>'Jan',2=>'Feb',3=>'Mar',4=>'Apr',5=>'Mei',6=>'Jun',
-            7=>'Jul',8=>'Agt',9=>'Sep',10=>'Okt',11=>'Nov',12=>'Des',
+            1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 'Jun',
+            7 => 'Jul', 8 => 'Agt', 9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des',
         ];
-        return $this->tanggal_lahir->day . ' '
-            . $months[$this->tanggal_lahir->month] . ' '
-            . $this->tanggal_lahir->year;
+
+        return $this->tanggal_lahir->day.' '
+            .$months[$this->tanggal_lahir->month].' '
+            .$this->tanggal_lahir->year;
     }
 
     /**
@@ -108,7 +112,8 @@ class Pasien extends Model
     public function getTtlAttribute(): string
     {
         $tempat = $this->tempat_lahir ?: '-';
-        return $tempat . ', ' . $this->tanggal_lahir_format;
+
+        return $tempat.', '.$this->tanggal_lahir_format;
     }
 
     /**
@@ -118,6 +123,7 @@ class Pasien extends Model
     {
         $today = Carbon::today();
         $lastUrut = static::whereDate('created_at', $today)->max('no_urut');
+
         return ($lastUrut ?? 0) + 1;
     }
 }

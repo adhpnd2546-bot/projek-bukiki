@@ -39,14 +39,14 @@ class PemeriksaanController extends Controller
     public function update(Request $request, PemeriksaanFisik $pemeriksaan)
     {
         $validated = $request->validate([
-            'kesadaran'    => ['required', 'in:Komposmentis,Somnolen,Sopor,Koma'],
-            'td_sistolik'  => ['required', 'integer'],
+            'kesadaran' => ['required', 'in:Komposmentis,Somnolen,Sopor,Koma'],
+            'td_sistolik' => ['required', 'integer'],
             'td_diastolik' => ['required', 'integer'],
-            'nadi'         => ['required', 'integer'],
-            'suhu'         => ['required', 'numeric'],
-            'nafas_rr'     => ['required', 'integer'],
+            'nadi' => ['required', 'integer'],
+            'suhu' => ['required', 'numeric'],
+            'nafas_rr' => ['required', 'integer'],
             'tinggi_badan' => ['required', 'numeric'],
-            'berat_badan'  => ['required', 'numeric'],
+            'berat_badan' => ['required', 'numeric'],
         ]);
 
         $pemeriksaan->update($validated);

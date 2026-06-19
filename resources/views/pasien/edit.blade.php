@@ -125,24 +125,6 @@
       </div>
     </div>
 
-    <div class="section-divider" style="margin-top:8px">
-      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-      Poli Tujuan
-    </div>
-
-    <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">Poli <span class="required">*</span></label>
-        <select name="poli" class="form-control @error('poli') is-invalid @enderror" required>
-          <option value="">-- Pilih Poli --</option>
-          <option value="KIA" {{ old('poli', $pasien->poli) === 'KIA' ? 'selected' : '' }}>KIA (Kesehatan Ibu & Anak)</option>
-          <option value="KB" {{ old('poli', $pasien->poli) === 'KB' ? 'selected' : '' }}>KB (Keluarga Berencana)</option>
-          <option value="MTBS" {{ old('poli', $pasien->poli) === 'MTBS' ? 'selected' : '' }}>MTBS (Balita Sakit 0-6 th)</option>
-        </select>
-        @error('poli')<span class="invalid-feedback">{{ $message }}</span>@enderror
-      </div>
-    </div>
-
     <div class="form-actions">
       <a href="{{ route('pasien.index') }}" class="btn btn-gray">
         <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>

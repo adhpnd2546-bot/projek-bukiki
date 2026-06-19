@@ -15,6 +15,7 @@ class ProfileController extends Controller
     public function show()
     {
         $user = Auth::user();
+
         return view('profile.show', compact('user'));
     }
 
@@ -26,12 +27,12 @@ class ProfileController extends Controller
         $user = Auth::user();
 
         $validated = $request->validate([
-            'name'  => ['required', 'string', 'max:100'],
+            'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', "unique:users,email,{$user->id}"],
         ], [
-            'name.required'  => 'Nama wajib diisi.',
+            'name.required' => 'Nama wajib diisi.',
             'email.required' => 'Email wajib diisi.',
-            'email.unique'   => 'Email sudah digunakan.',
+            'email.unique' => 'Email sudah digunakan.',
         ]);
 
         $user->update($validated);
@@ -47,17 +48,17 @@ class ProfileController extends Controller
     {
         $request->validate([
             'current_password' => ['required'],
-            'password'         => ['required', 'confirmed', Password::min(6)],
+            'password' => ['required', 'confirmed', Password::min(6)],
         ], [
             'current_password.required' => 'Password lama wajib diisi.',
-            'password.required'         => 'Password baru wajib diisi.',
-            'password.confirmed'        => 'Konfirmasi password tidak cocok.',
-            'password.min'              => 'Password minimal 6 karakter.',
+            'password.required' => 'Password baru wajib diisi.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+            'password.min' => 'Password minimal 6 karakter.',
         ]);
 
         $user = Auth::user();
 
-        if (!Hash::check($request->current_password, $user->password)) {
+        if (! Hash::check($request->current_password, $user->password)) {
             return back()->withErrors(['current_password' => 'Password lama tidak sesuai.']);
         }
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>@yield('title', 'Dashboard') — PMB Sri Andayani, Amd.Keb</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 @stack('styles')
 </head>
@@ -17,7 +17,7 @@
       <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
     <div class="navbar-brand">
-      <div class="nav-logo">🏥</div>
+      <img src="{{ asset('assets/images/desain tanpa judul.png') }}" alt="Logo" style="height:44px;width:auto;display:block"/>
       <div>
         <div class="nav-title">PMB Sri Andayani</div>
         <div class="nav-subtitle">Amd.Keb</div>
@@ -25,10 +25,29 @@
     </div>
   </div>
   <div class="navbar-right">
-    <a href="{{ route('notifications.index') }}" class="notif-btn" title="Notifikasi" id="notifBtn">
-      <div class="notif-badge" id="notifBadge" style="display:none"></div>
-      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-    </a>
+    <div class="notif-dropdown-wrapper">
+      <button class="notif-btn" title="Notifikasi" id="notifBtn" onclick="toggleNotifPanel()">
+        <div class="notif-badge" id="notifBadge" style="display:none"></div>
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+      </button>
+
+      {{-- Notification Popup Panel --}}
+      <div class="notif-panel" id="notifPanel">
+        <div class="notif-panel-header">
+          <h4>Notifikasi</h4>
+          <a href="{{ route('notifications.index') }}" class="notif-panel-link">Lihat Semua</a>
+        </div>
+        <div class="notif-panel-body" id="notifPanelBody">
+          <div class="notif-panel-loading">
+            <div class="notif-spinner"></div>
+            <span>Memuat notifikasi...</span>
+          </div>
+        </div>
+        <div class="notif-panel-footer">
+          <span id="notifPanelCount">0 notifikasi</span>
+        </div>
+      </div>
+    </div>
     <div class="user-dropdown">
       <button class="user-avatar" id="avatarBtn">
         {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
@@ -92,6 +111,21 @@
         Data Pemeriksaan
       </a>
     </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Edukasi</div>
+      <a href="{{ route('dashboard.artikel.index') }}" class="nav-item {{ request()->routeIs('dashboard.artikel.*') ? 'active' : '' }}">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+        Artikel
+      </a>
+      <a href="{{ route('dashboard.faq.index') }}" class="nav-item {{ request()->routeIs('dashboard.faq.*') ? 'active' : '' }}">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Tanya Jawab
+        @php $pendingFaqCount = \App\Models\Faq::pending()->count(); @endphp
+        @if($pendingFaqCount > 0)
+          <span class="nav-badge">{{ $pendingFaqCount }}</span>
+        @endif
+      </a>
+    </div>
     <div class="sidebar-section" style="margin-top:16px">
       <form method="POST" action="{{ route('logout') }}">
         @csrf
@@ -111,6 +145,106 @@
     </footer>
   </main>
 </div>
+
+{{-- Floating Action Button - Halaman Edukasi --}}
+<a href="{{ route('klinik.home') }}" class="fab-edukasi" id="fabEdukasi" title="Halaman Edukasi" target="_blank">
+  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+  </svg>
+  <span class="fab-tooltip">Halaman Edukasi</span>
+</a>
+
+<style>
+.fab-edukasi {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.45), 0 2px 8px rgba(0,0,0,0.1);
+  cursor: pointer;
+  text-decoration: none;
+  z-index: 999;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fab-appear 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  transform: scale(0);
+}
+
+@keyframes fab-appear {
+  0% { transform: scale(0) rotate(-180deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.fab-edukasi:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.55), 0 4px 12px rgba(0,0,0,0.15);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.fab-edukasi:active {
+  transform: scale(0.95);
+}
+
+.fab-edukasi svg {
+  transition: transform 0.3s ease;
+}
+
+.fab-edukasi:hover svg {
+  transform: scale(1.15);
+}
+
+.fab-tooltip {
+  position: absolute;
+  right: 68px;
+  background: #1a202c;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  transform: translateX(8px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.fab-tooltip::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px 0 6px 6px;
+  border-style: solid;
+  border-color: transparent transparent transparent #1a202c;
+}
+
+.fab-edukasi:hover .fab-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+  .fab-edukasi {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+  }
+  .fab-tooltip {
+    display: none;
+  }
+}
+</style>
 
 <div class="toast-container" id="toastContainer"></div>
 @if(session('success'))

@@ -3,7 +3,7 @@
 @section('content')
 
 <div class="page-header">
-  <h1>📊 Data Pemeriksaan</h1>
+  <h1><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2"/></svg> Data Pemeriksaan</h1>
   <p>Daftar semua pemeriksaan fisik pasien</p>
 </div>
 
@@ -12,11 +12,11 @@
     <form method="GET" action="{{ route('pemeriksaan.index') }}" style="display:flex;gap:12px;align-items:end;flex-wrap:wrap">
       <div style="flex:1;min-width:200px">
         <label class="form-label" style="margin-bottom:4px">Cari</label>
-        <input type="text" name="search" class="form-control search-input" placeholder="🔍 Cari nama atau NIK pasien..." value="{{ request('search') }}">
+        <input type="text" name="search" class="form-control search-input" placeholder="Cari nama atau NIK pasien..." value="{{ request('search') }}">
       </div>
-      <button type="submit" class="btn btn-pink" style="height:42px">Cari</button>
+      <button type="submit" class="btn btn-pink">Cari</button>
       @if(request('search'))
-        <a href="{{ route('pemeriksaan.index') }}" class="btn btn-gray" style="height:42px">Reset</a>
+        <a href="{{ route('pemeriksaan.index') }}" class="btn btn-gray">Reset</a>
       @endif
     </form>
   </div>
@@ -24,7 +24,7 @@
 
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📋 Riwayat Pemeriksaan ({{ $pemeriksaan->total() }})</div>
+    <div class="card-title"><svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg> Riwayat Pemeriksaan ({{ $pemeriksaan->total() }})</div>
   </div>
   <div class="card-body" style="padding:0;overflow-x:auto">
     <table class="data-table">

@@ -9,7 +9,7 @@
     <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
     Pendaftaran Pasien Baru
   </h1>
-  <p>Tambahkan data pasien baru ke sistem klinik</p>
+  <p>Tambahkan data pasien baru ke sistem</p>
 </div>
 
 <form action="{{ route('pasien.store') }}" method="POST" id="pasienForm">
@@ -124,24 +124,6 @@
         <input type="text" name="no_telp" class="form-control @error('no_telp') is-invalid @enderror"
           placeholder="Contoh: 081234567890" value="{{ old('no_telp') }}" required>
         @error('no_telp')<span class="invalid-feedback">{{ $message }}</span>@enderror
-      </div>
-    </div>
-
-    <div class="section-divider" style="margin-top:8px">
-      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-      Poli Tujuan
-    </div>
-
-    <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">Poli <span class="required">*</span></label>
-        <select name="poli" class="form-control @error('poli') is-invalid @enderror" required>
-          <option value="">-- Pilih Poli --</option>
-          <option value="KIA" {{ old('poli') === 'KIA' ? 'selected' : '' }}>KIA (Kesehatan Ibu & Anak)</option>
-          <option value="KB" {{ old('poli') === 'KB' ? 'selected' : '' }}>KB (Keluarga Berencana)</option>
-          <option value="MTBS" {{ old('poli') === 'MTBS' ? 'selected' : '' }}>MTBS (Balita Sakit 0-6 th)</option>
-        </select>
-        @error('poli')<span class="invalid-feedback">{{ $message }}</span>@enderror
       </div>
     </div>
 

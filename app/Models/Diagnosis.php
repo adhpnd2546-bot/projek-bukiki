@@ -16,6 +16,7 @@ class Diagnosis extends Model
         'diagnosa',
         'resep_obat',
         'edukasi',
+        'tanggal_pengingat',
     ];
 
     public function pasien()

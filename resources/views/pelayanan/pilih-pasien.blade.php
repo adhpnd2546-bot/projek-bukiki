@@ -3,7 +3,7 @@
 @section('content')
 
 <div class="page-header">
-  <h1>🩺 Pelayanan — Pilih Pasien</h1>
+  <h1><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg> Pelayanan — Pilih Pasien</h1>
   <p>Pilih pasien yang akan diperiksa untuk memulai anamnese, pemeriksaan fisik, dan diagnosis</p>
 </div>
 
@@ -14,21 +14,12 @@
       <div style="flex:1;min-width:200px">
         <label class="form-label" style="margin-bottom:4px">Cari Pasien</label>
         <input type="text" name="search" class="form-control search-input"
-          placeholder="🔍 Cari nama atau NIK..."
+          placeholder="Cari nama atau NIK..."
           value="{{ request('search') }}">
       </div>
-      <div style="min-width:140px">
-        <label class="form-label" style="margin-bottom:4px">Poli</label>
-        <select name="poli" class="form-control">
-          <option value="">Semua Poli</option>
-          <option value="KIA" {{ request('poli') === 'KIA' ? 'selected' : '' }}>KIA</option>
-          <option value="KB" {{ request('poli') === 'KB' ? 'selected' : '' }}>KB</option>
-          <option value="MTBS" {{ request('poli') === 'MTBS' ? 'selected' : '' }}>MTBS</option>
-        </select>
-      </div>
-      <button type="submit" class="btn btn-pink" style="height:42px">Cari</button>
-      @if(request('search') || request('poli'))
-        <a href="{{ route('pelayanan.pilih-pasien') }}" class="btn btn-gray" style="height:42px">Reset</a>
+      <button type="submit" class="btn btn-pink">Cari</button>
+      @if(request('search'))
+        <a href="{{ route('pelayanan.pilih-pasien') }}" class="btn btn-gray">Reset</a>
       @endif
     </form>
   </div>
@@ -37,7 +28,7 @@
 {{-- PATIENT TABLE --}}
 <div class="card">
   <div class="card-header">
-    <div class="card-title">📋 Pilih Pasien untuk Pemeriksaan ({{ $pasien->total() }})</div>
+    <div class="card-title"><svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg> Pilih Pasien untuk Pemeriksaan ({{ $pasien->total() }})</div>
   </div>
   <div class="card-body" style="padding:0;overflow-x:auto">
     <table class="data-table">
@@ -78,8 +69,8 @@
             </span>
           </td>
           <td style="text-align:center">
-            <a href="{{ route('anamnesa.step1', $p) }}" class="btn btn-green btn-sm" style="font-size:12px;padding:6px 14px">
-              🩺 Mulai Pemeriksaan
+            <a href="{{ route('anamnesa.show', $p) }}" class="btn btn-green btn-sm" style="font-size:12px;padding:6px 14px">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg> Mulai Pemeriksaan
             </a>
           </td>
         </tr>
